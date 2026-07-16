@@ -1,0 +1,2580 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="Eine Einladung – nur für dich." />
+    <meta name="theme-color" content="#070713" />
+    <title>Date Nr. 2 · Nur für dich ✦</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23070713'/%3E%3Cpath d='M32 53S9 40 9 23c0-8 6-13 13-13 5 0 9 3 10 7 2-4 6-7 11-7 7 0 12 5 12 13 0 17-23 30-23 30Z' fill='%23ff91aa'/%3E%3C/svg%3E"
+    />
+    <style>
+      :root {
+        color-scheme: dark;
+        --night: #070713;
+        --ink: #fff9f5;
+        --rose: #ff7897;
+        --rose-light: #ffc1ce;
+        --violet: #8f7cff;
+        --gold: #ffdca8;
+        --hand: "Segoe Script", "Bradley Hand", "Snell Roundhand", "Comic Sans MS", cursive;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-synthesis: none;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      html,
+      body {
+        margin: 0;
+        background: var(--night);
+        color: var(--ink);
+        overflow-x: hidden;
+      }
+
+      body {
+        min-height: 100dvh;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      button,
+      input,
+      textarea {
+        font: inherit;
+        color: inherit;
+        touch-action: manipulation;
+      }
+
+      /* ─── Nachthimmel & Universum ─────────────────────────────── */
+
+      .sky {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        overflow: hidden;
+        pointer-events: none;
+        background:
+          radial-gradient(circle at 50% 30%, rgba(30, 24, 65, 0.62), transparent 46%),
+          linear-gradient(180deg, #070713 0%, #090817 45%, #05050e 100%);
+      }
+
+      .sky > * {
+        position: absolute;
+        inset: 0;
+      }
+
+      .sky__sunset {
+        background:
+          radial-gradient(130% 52% at 50% -14%, rgba(255, 146, 84, 0.24), rgba(255, 106, 122, 0.11) 42%, transparent 70%),
+          radial-gradient(70% 30% at 22% -6%, rgba(255, 190, 120, 0.12), transparent 65%);
+        animation: sunset-breathe 12s ease-in-out infinite alternate;
+      }
+
+      @keyframes sunset-breathe {
+        from {
+          opacity: 0.8;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      #stars {
+        width: 100%;
+        height: 100%;
+      }
+
+      .sky__nebula {
+        filter: blur(50px);
+      }
+
+      .sky__nebula--violet {
+        inset: -24%;
+        opacity: 0.4;
+        background:
+          radial-gradient(ellipse at 42% 34%, rgba(110, 78, 255, 0.32) 0%, transparent 36%),
+          radial-gradient(ellipse at 64% 20%, rgba(52, 104, 255, 0.18) 0%, transparent 30%);
+        animation: nebula-drift 46s ease-in-out infinite alternate;
+      }
+
+      .sky__nebula--gold {
+        inset: -28%;
+        opacity: 0.2;
+        background:
+          radial-gradient(ellipse at 60% 62%, rgba(255, 173, 91, 0.22) 0%, transparent 26%),
+          radial-gradient(ellipse at 24% 72%, rgba(64, 171, 255, 0.14) 0%, transparent 22%);
+        mix-blend-mode: screen;
+        animation: nebula-drift 58s ease-in-out -18s infinite alternate-reverse;
+      }
+
+      .sky__nebula--rose {
+        inset: -30%;
+        opacity: 0.28;
+        background:
+          radial-gradient(circle at 48% 24%, rgba(255, 74, 131, 0.26), transparent 27%),
+          radial-gradient(circle at 36% 78%, rgba(255, 161, 184, 0.14), transparent 20%);
+        animation: nebula-drift 52s ease-in-out -8s infinite alternate;
+      }
+
+      .sky__grain {
+        opacity: 0.09;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+        mix-blend-mode: soft-light;
+      }
+
+      .sky__vignette {
+        background:
+          radial-gradient(circle at 50% 40%, transparent 32%, rgba(2, 2, 9, 0.32) 70%, rgba(2, 2, 9, 0.72) 100%),
+          linear-gradient(180deg, rgba(4, 4, 12, 0.4), transparent 18%, transparent 80%, rgba(4, 4, 12, 0.55));
+      }
+
+      .fpetal {
+        position: absolute;
+        top: -6vh;
+        left: var(--px);
+        width: 15px;
+        height: 11px;
+        border-radius: 74% 26% 68% 32% / 58% 42% 70% 30%;
+        background: radial-gradient(130% 115% at 30% 18%, #ffd3dd 0%, #ff92ac 45%, #ec4b74 78%, #c22a55 100%);
+        box-shadow: 0 0 9px rgba(255, 120, 151, 0.3);
+        opacity: 0;
+        animation: petal-fall var(--pd, 12s) linear var(--pdl, 0s) infinite;
+        will-change: transform;
+      }
+
+      @keyframes petal-fall {
+        0% {
+          transform: translate3d(0, 0, 0) rotateZ(0deg) rotateX(0deg) scale(var(--psc, 1));
+          opacity: 0;
+        }
+        7% {
+          opacity: 0.85;
+        }
+        45% {
+          transform: translate3d(3.2vw, 48vh, 0) rotateZ(160deg) rotateX(140deg) scale(var(--psc, 1));
+        }
+        80% {
+          opacity: 0.7;
+        }
+        100% {
+          transform: translate3d(-2.4vw, 112vh, 0) rotateZ(380deg) rotateX(320deg) scale(var(--psc, 1));
+          opacity: 0;
+        }
+      }
+
+      @keyframes nebula-drift {
+        from {
+          transform: translate(-2%, 1%) rotate(-2deg);
+        }
+        to {
+          transform: translate(2%, -1%) rotate(2.5deg);
+        }
+      }
+
+      /* ─── Dezente Fortschrittslinie ─────────────────────────────── */
+
+      .progressline {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 30;
+        height: 3px;
+        background: rgba(255, 255, 255, 0.06);
+      }
+
+      .progressline > div {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, var(--gold), var(--rose));
+        box-shadow: 0 0 12px rgba(255, 120, 151, 0.6);
+        transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      /* ─── Seite & Karten ─────────────────────────────── */
+
+      .page {
+        position: relative;
+        z-index: 1;
+        max-width: 640px;
+        margin: 0 auto;
+        padding: 0 20px 24px;
+      }
+
+      .hero {
+        padding: 72px 4px 44px;
+        text-align: center;
+        background: radial-gradient(closest-side at 50% 45%, rgba(7, 7, 19, 0.5), transparent);
+      }
+
+      .hero__badge {
+        display: inline-block;
+        padding: 6px 14px;
+        border: 1px dashed rgba(255, 220, 168, 0.55);
+        border-radius: 12px 16px 11px 15px;
+        background: rgba(9, 8, 24, 0.6);
+        font-size: 0.72rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--gold);
+        transform: rotate(-1.6deg);
+      }
+
+      .hero__eyebrow {
+        margin: 26px 0 6px;
+        font-family: var(--hand);
+        font-size: 1.35rem;
+        color: var(--rose-light);
+      }
+
+      .hero h1 {
+        margin: 0 0 18px;
+        font-size: clamp(1.9rem, 8.6vw, 2.8rem);
+        font-weight: 700;
+        line-height: 1.12;
+        letter-spacing: -0.015em;
+        color: var(--ink);
+      }
+
+      .hero h1::after {
+        content: "";
+        display: block;
+        width: min(220px, 70%);
+        height: 10px;
+        margin: 10px auto 0;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 10' preserveAspectRatio='none'%3E%3Cpath d='M3 7 C40 2 70 9 110 5 S180 3 217 6' fill='none' stroke='%23ffdca8' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+        opacity: 0.85;
+      }
+
+      .hero h1:empty {
+        display: none;
+      }
+
+      .hero p {
+        margin: 0 auto;
+        max-width: 46ch;
+        color: rgba(255, 249, 245, 0.85);
+      }
+
+      .hero__hint {
+        margin-top: 30px;
+        font-family: var(--hand);
+        font-size: 1.05rem;
+        color: rgba(255, 249, 245, 0.6);
+        animation: hint-bob 2.6s ease-in-out infinite;
+      }
+
+      @keyframes hint-bob {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(6px);
+        }
+      }
+
+      /* ─── Ja / Nein ─────────────────────────────── */
+
+      .duo {
+        display: flex;
+        gap: 14px;
+        justify-content: center;
+        margin-top: 26px;
+      }
+
+      .btn-ja,
+      .btn-nein {
+        min-height: 52px;
+        min-width: 118px;
+        padding: 12px 26px;
+        cursor: pointer;
+        font-size: 1.05rem;
+        transition: transform 0.3s cubic-bezier(0.3, 1.4, 0.5, 1), box-shadow 0.3s ease;
+      }
+
+      .btn-ja {
+        border: none;
+        border-radius: 24px 28px 23px 27px;
+        background: #ff6d90;
+        color: #33000f;
+        font-weight: 600;
+        box-shadow: 0 12px 34px rgba(255, 95, 141, 0.32);
+      }
+
+      .btn-ja.is-chosen {
+        box-shadow:
+          0 0 30px rgba(255, 220, 168, 0.6),
+          0 12px 34px rgba(255, 95, 141, 0.4);
+      }
+
+      .btn-nein {
+        border: 1px dashed rgba(255, 255, 255, 0.32);
+        border-radius: 22px 26px 21px 25px;
+        background: rgba(255, 255, 255, 0.05);
+        color: var(--ink);
+        font-weight: 500;
+      }
+
+      .btn-nein.fleeing {
+        position: fixed;
+        z-index: 45;
+        margin: 0;
+        transition:
+          left 0.18s ease-out,
+          top 0.18s ease-out,
+          transform 0.18s ease-out;
+      }
+
+      .card {
+        margin: 0 0 26px;
+        padding: 26px 20px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 23px 19px 25px 20px;
+        background:
+          linear-gradient(145deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.02)),
+          rgba(9, 8, 24, 0.74);
+        box-shadow:
+          0 22px 60px rgba(0, 0, 0, 0.42),
+          inset 0 1px rgba(255, 255, 255, 0.1);
+      }
+
+      section.card:nth-of-type(odd) {
+        --tilt: 0.45deg;
+        border-radius: 20px 25px 19px 24px;
+      }
+
+      section.card:nth-of-type(even) {
+        --tilt: -0.5deg;
+      }
+
+      .card h2 {
+        margin: 0 0 8px;
+        font-size: 1.34rem;
+        line-height: 1.25;
+        letter-spacing: -0.01em;
+      }
+
+      .card h2::after {
+        content: "";
+        display: block;
+        width: 120px;
+        height: 8px;
+        margin-top: 7px;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 8' preserveAspectRatio='none'%3E%3Cpath d='M2 5 C22 2 40 7 62 4 S100 3 118 5' fill='none' stroke='%23ff7897' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+        opacity: 0.75;
+      }
+
+      .send h2::after {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .card__hint {
+        margin: 0 0 18px;
+        font-size: 0.93rem;
+        color: rgba(255, 249, 245, 0.72);
+      }
+
+      /* ─── Auswahl-Elemente ─────────────────────────────── */
+
+      .opt {
+        cursor: pointer;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.04);
+        text-align: left;
+        transition:
+          border-color 0.3s ease,
+          background 0.3s ease,
+          box-shadow 0.3s ease,
+          transform 0.2s ease;
+      }
+
+      .opt:active {
+        transform: scale(0.975);
+      }
+
+      .opt[aria-pressed="true"] {
+        border-color: rgba(255, 120, 151, 0.75);
+        background:
+          linear-gradient(135deg, rgba(255, 120, 151, 0.24), rgba(143, 124, 255, 0.18)),
+          rgba(9, 8, 24, 0.6);
+        box-shadow: 0 0 26px rgba(255, 120, 151, 0.26);
+      }
+
+      .opt__check {
+        flex: none;
+        font-size: 1.05rem;
+        line-height: 1;
+        color: transparent;
+        transform: scale(0.3) rotate(-40deg);
+        transition: all 0.35s cubic-bezier(0.3, 1.4, 0.5, 1);
+      }
+
+      .opt[aria-pressed="true"] .opt__check {
+        color: var(--gold);
+        transform: scale(1) rotate(0deg);
+        text-shadow: 0 0 12px rgba(255, 220, 168, 0.8);
+      }
+
+      .day-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+
+      .day {
+        display: grid;
+        justify-items: center;
+        gap: 4px;
+        min-height: 76px;
+        padding: 12px 6px;
+        text-align: center;
+      }
+
+      .day strong {
+        font-size: 0.95rem;
+      }
+
+      .day span {
+        font-size: 0.8rem;
+        color: rgba(255, 249, 245, 0.65);
+      }
+
+      .day .opt__check {
+        font-size: 0.85rem;
+      }
+
+      .day-grid .day:nth-child(1) {
+        transform: rotate(-1.1deg);
+        border-radius: 14px 18px 13px 17px;
+      }
+
+      .day-grid .day:nth-child(2) {
+        transform: rotate(0.8deg);
+        border-radius: 17px 13px 18px 14px;
+      }
+
+      .day-grid .day:nth-child(3) {
+        transform: rotate(-0.6deg);
+        border-radius: 15px 17px 14px 18px;
+      }
+
+      .stack {
+        display: grid;
+        gap: 10px;
+      }
+
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 52px;
+        padding: 13px 16px;
+        border-radius: 15px 18px 14px 17px;
+      }
+
+      .stack .row:nth-child(2) {
+        border-radius: 17px 14px 18px 15px;
+      }
+
+      .row strong {
+        font-weight: 600;
+        font-size: 0.98rem;
+      }
+
+      .bigopt {
+        display: block;
+        width: 100%;
+        padding: 16px;
+        border-radius: 18px 21px 16px 20px;
+      }
+
+      .stack .bigopt:nth-child(2) {
+        border-radius: 20px 16px 21px 17px;
+      }
+
+      .bigopt__head {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 6px;
+      }
+
+      .bigopt__head strong {
+        font-size: 1.04rem;
+        flex: 1;
+      }
+
+      .bigopt__tag {
+        flex: none;
+        font-family: var(--hand);
+        font-size: 0.94rem;
+        color: var(--gold);
+        opacity: 0.9;
+        transform: rotate(-2deg);
+      }
+
+      .bigopt p {
+        margin: 0;
+        padding-left: 29px;
+        font-size: 0.9rem;
+        color: rgba(255, 249, 245, 0.72);
+      }
+
+      .btn-skip {
+        display: block;
+        width: 100%;
+        min-height: 44px;
+        margin-top: 14px;
+        padding: 10px;
+        border: none;
+        background: none;
+        cursor: pointer;
+        font-family: var(--hand);
+        font-size: 1rem;
+        color: var(--rose-light);
+        text-decoration: underline;
+        text-decoration-color: rgba(255, 193, 206, 0.4);
+        text-underline-offset: 4px;
+        transform: rotate(-0.6deg);
+      }
+
+      .field {
+        margin-top: 16px;
+      }
+
+      .field label {
+        display: block;
+        margin-bottom: 7px;
+        font-family: var(--hand);
+        font-size: 0.95rem;
+        color: rgba(255, 249, 245, 0.7);
+      }
+
+      .field input,
+      .field textarea {
+        width: 100%;
+        min-height: 48px;
+        padding: 13px 15px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 14px 17px 13px 16px;
+        background: rgba(255, 255, 255, 0.05);
+        color: var(--ink);
+        outline: none;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .field textarea {
+        min-height: 108px;
+        resize: vertical;
+      }
+
+      .field input:focus,
+      .field textarea:focus {
+        border-color: rgba(255, 120, 151, 0.7);
+        box-shadow: 0 0 0 3px rgba(255, 120, 151, 0.16);
+      }
+
+      .field ::placeholder {
+        color: rgba(255, 249, 245, 0.36);
+      }
+
+      /* ─── Nürnberg-Tipps ─────────────────────────────── */
+
+      .tips__toggle {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        min-height: 52px;
+        padding: 14px 16px;
+      }
+
+      .tips__toggle strong {
+        flex: 1;
+        font-size: 0.98rem;
+      }
+
+      .tips__chevron {
+        flex: none;
+        color: var(--rose-light);
+        transition: transform 0.4s ease;
+      }
+
+      .tips.open .tips__chevron {
+        transform: rotate(180deg);
+      }
+
+      .tips__note {
+        margin: 10px 2px 0;
+        font-size: 0.8rem;
+        font-style: italic;
+        color: rgba(255, 249, 245, 0.52);
+      }
+
+      .tips__body {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .tips.open .tips__body {
+        grid-template-rows: 1fr;
+      }
+
+      .tips__inner {
+        overflow: hidden;
+        min-height: 0;
+      }
+
+      .tips ul {
+        margin: 18px 0 4px;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: 13px;
+      }
+
+      .tips li {
+        padding-left: 22px;
+        position: relative;
+        font-size: 0.92rem;
+        color: rgba(255, 249, 245, 0.78);
+      }
+
+      .tips li::before {
+        content: "✦";
+        position: absolute;
+        left: 0;
+        color: var(--gold);
+        font-size: 0.8rem;
+      }
+
+      .tips li strong {
+        display: block;
+        color: var(--ink);
+      }
+
+      /* ─── Abschicken ─────────────────────────────── */
+
+      .send {
+        text-align: center;
+      }
+
+      .send h2 {
+        margin-bottom: 6px;
+      }
+
+      .send .card__hint {
+        margin-bottom: 20px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        min-height: 54px;
+        padding: 14px 20px;
+        border: none;
+        border-radius: 999px;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 1.02rem;
+        transition: transform 0.2s ease, box-shadow 0.3s ease, filter 0.3s ease;
+      }
+
+      .btn:active {
+        transform: scale(0.97);
+      }
+
+      .btn--primary {
+        background: #ff6d90;
+        color: #33000f;
+        border-radius: 26px 30px 25px 29px;
+        box-shadow: 0 12px 34px rgba(255, 95, 141, 0.32);
+      }
+
+      .btn--ghost {
+        margin-top: 12px;
+        border: 1px dashed rgba(255, 255, 255, 0.32);
+        border-radius: 25px 28px 24px 29px;
+        background: rgba(255, 255, 255, 0.04);
+        color: var(--ink);
+        font-weight: 500;
+      }
+
+      .send__note {
+        margin: 16px 0 0;
+        font-size: 0.8rem;
+        color: rgba(255, 249, 245, 0.52);
+      }
+
+      .send__error {
+        display: none;
+        margin: 0 0 16px;
+        padding: 12px 14px;
+        border: 1px solid rgba(255, 220, 168, 0.45);
+        border-radius: 14px;
+        background: rgba(255, 220, 168, 0.09);
+        font-size: 0.9rem;
+        color: var(--gold);
+      }
+
+      .send__error.is-visible {
+        display: block;
+      }
+
+      .card.attention {
+        animation: card-shake 0.5s ease;
+        border-color: rgba(255, 220, 168, 0.6);
+      }
+
+      @keyframes card-shake {
+        20%,
+        60% {
+          transform: translateX(-5px);
+        }
+        40%,
+        80% {
+          transform: translateX(5px);
+        }
+      }
+
+      .footer {
+        margin-top: 40px;
+        text-align: center;
+        font-family: var(--hand);
+        font-size: 1.1rem;
+        color: rgba(255, 249, 245, 0.55);
+        transform: rotate(-0.8deg);
+      }
+
+      /* ─── Toast ─────────────────────────────── */
+
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: 26px;
+        z-index: 50;
+        max-width: min(88vw, 400px);
+        padding: 13px 20px;
+        border: 1px solid rgba(255, 120, 151, 0.5);
+        border-radius: 999px;
+        background: rgba(20, 10, 24, 0.92);
+        box-shadow: 0 16px 50px rgba(0, 0, 0, 0.55), 0 0 26px rgba(255, 120, 151, 0.25);
+        font-size: 0.9rem;
+        text-align: center;
+        opacity: 0;
+        transform: translate(-50%, 16px);
+        pointer-events: none;
+        transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .toast.is-visible {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+
+      /* ─── Nacheinander erscheinen ─────────────────────────────── */
+
+      .locked {
+        display: none;
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(26px) rotate(var(--tilt, 0deg));
+        transition:
+          opacity 0.9s ease,
+          transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0) rotate(var(--tilt, 0deg));
+      }
+
+      .noscript-message {
+        position: fixed;
+        z-index: 200;
+        inset: 0;
+        display: grid;
+        align-content: center;
+        padding: 30px;
+        background: var(--night);
+        text-align: center;
+      }
+
+      /* ─── Blumengarten (wächst am Ende) ─────────────────────────────── */
+
+      .garden {
+        position: relative;
+        z-index: 1;
+        height: 46vh;
+        margin-top: -10px;
+        overflow: hidden;
+        pointer-events: none;
+      }
+
+      .garden__defs {
+        position: absolute;
+        width: 0;
+        height: 0;
+      }
+
+      .garden__glow {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        height: 38vh;
+        background:
+          radial-gradient(58% 46% at 50% 100%, rgba(64, 170, 110, 0.3), rgba(28, 84, 58, 0.13) 46%, transparent 72%),
+          radial-gradient(34% 30% at 30% 100%, rgba(255, 120, 151, 0.13), transparent 70%),
+          radial-gradient(30% 26% at 72% 100%, rgba(255, 214, 166, 0.1), transparent 70%);
+        opacity: 0;
+        transition: opacity 1.6s ease 0.05s;
+      }
+
+      .garden--alive .garden__glow {
+        opacity: 1;
+      }
+
+      .garden__grass {
+        position: absolute;
+        right: -1vw;
+        bottom: -0.8vh;
+        left: -1vw;
+        width: 102vw;
+        height: 12vh;
+        opacity: 0;
+        transform: translateY(26px);
+        transition:
+          opacity 1.1s ease 0.15s,
+          transform 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+      }
+
+      .garden--alive .garden__grass {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .grass__layer path {
+        fill: none;
+        stroke: url(#gStem);
+        stroke-linecap: round;
+      }
+
+      .grass__layer--front path {
+        stroke-width: 2.6;
+        opacity: 0.85;
+      }
+
+      .grass__layer--mid path {
+        stroke-width: 2.2;
+        opacity: 0.55;
+      }
+
+      .grass__layer--back path {
+        stroke-width: 1.8;
+        opacity: 0.34;
+      }
+
+      .grass__layer {
+        transform-box: fill-box;
+        transform-origin: 50% 100%;
+        animation: grass-sway var(--gsd, 6.5s) ease-in-out var(--gsdl, 0s) infinite alternate;
+      }
+
+      .grass__layer--front {
+        --gsd: 5.8s;
+        --gsdl: -1.4s;
+      }
+
+      .grass__layer--mid {
+        --gsd: 7.2s;
+        --gsdl: -3.1s;
+      }
+
+      .grass__layer--back {
+        --gsd: 8.4s;
+        --gsdl: -0.6s;
+      }
+
+      .garden__plants {
+        position: absolute;
+        inset: 0;
+      }
+
+      .garden--alive .garden__plants {
+        transform-origin: 50% 100%;
+        animation: garden-cheer 1.1s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+      }
+
+      .garden__plant {
+        position: absolute;
+        bottom: -1.6vh;
+        left: var(--pl);
+        height: calc(var(--h) * var(--hm, 1));
+      }
+
+      .plant__sway {
+        height: 100%;
+        transform-origin: 50% 100%;
+        animation: plant-sway var(--sw, 7.5s) ease-in-out var(--swd, 0s) infinite alternate;
+      }
+
+      .garden__plant--rose svg {
+        aspect-ratio: 120 / 320;
+      }
+
+      .garden__plant--lily svg {
+        aspect-ratio: 160 / 340;
+      }
+
+      .garden__plant--bud svg {
+        aspect-ratio: 90 / 240;
+      }
+
+      .garden__plant svg {
+        width: auto;
+        height: 100%;
+        overflow: visible;
+        filter:
+          drop-shadow(0 0 16px var(--pglow, rgba(255, 120, 151, 0.2)))
+          drop-shadow(0 12px 26px rgba(0, 0, 0, 0.38));
+      }
+
+      .garden--alive .garden__plant svg {
+        filter:
+          drop-shadow(0 0 24px var(--pglow-strong, rgba(255, 130, 165, 0.42)))
+          drop-shadow(0 12px 30px rgba(0, 0, 0, 0.32));
+      }
+
+      .garden__plant--white {
+        --pglow: rgba(255, 236, 244, 0.24);
+        --pglow-strong: rgba(255, 240, 246, 0.5);
+      }
+
+      .garden__plant--star {
+        --pglow: rgba(255, 150, 185, 0.3);
+      }
+
+      .garden__plant--flip svg {
+        transform: scaleX(-1);
+      }
+
+      .stem {
+        fill: none;
+        stroke: url(#gStem);
+        stroke-width: 4.4;
+        stroke-linecap: round;
+        stroke-dasharray: 1;
+        stroke-dashoffset: 1;
+      }
+
+      .garden--alive .stem {
+        stroke-dashoffset: 0;
+        transition: stroke-dashoffset 1.6s cubic-bezier(0.45, 0, 0.2, 1) var(--gd, 0.4s);
+      }
+
+      .leaf__blade {
+        fill: url(#gLeaf);
+      }
+
+      .leaf__vein {
+        fill: none;
+        stroke: rgba(226, 255, 238, 0.28);
+        stroke-width: 1;
+      }
+
+      .leaf path {
+        transform: scale(0);
+        transform-box: fill-box;
+        transform-origin: 0% 50%;
+      }
+
+      .garden--alive .leaf path {
+        transform: scale(1);
+        transition: transform 0.85s cubic-bezier(0.3, 1.4, 0.5, 1) calc(var(--gd, 0.4s) + 0.85s + var(--li, 0s));
+      }
+
+      .leaf--b {
+        --li: 0.18s;
+      }
+
+      .bloom {
+        transform-box: fill-box;
+        transform-origin: 50% 60%;
+      }
+
+      .garden--alive .bloom {
+        animation: bloom-breathe 6.4s ease-in-out calc(var(--gd, 0.4s) + 3s) infinite;
+      }
+
+      .rose-petal--outer {
+        fill: url(#gRoseA);
+        stroke: rgba(96, 7, 34, 0.42);
+        stroke-width: 0.7;
+      }
+
+      .rose-petal--mid {
+        fill: url(#gRoseB);
+        stroke: rgba(126, 12, 47, 0.35);
+        stroke-width: 0.6;
+      }
+
+      .rose-petal--inner {
+        fill: url(#gRoseA);
+      }
+
+      .rose-core {
+        fill: url(#gRoseCore);
+      }
+
+      .rose-swirl {
+        fill: none;
+        stroke: rgba(122, 15, 45, 0.55);
+        stroke-width: 1.1;
+        stroke-linecap: round;
+      }
+
+      .garden__plant--pink .rose-petal--outer {
+        fill: url(#gRosePkA);
+        stroke: rgba(146, 62, 92, 0.4);
+      }
+
+      .garden__plant--pink .rose-petal--mid {
+        fill: url(#gRosePkB);
+        stroke: rgba(164, 76, 106, 0.35);
+      }
+
+      .garden__plant--pink .rose-petal--inner {
+        fill: url(#gRosePkA);
+      }
+
+      .garden__plant--pink .rose-core {
+        fill: url(#gRosePkCore);
+      }
+
+      .garden__plant--pink .rose-swirl {
+        stroke: rgba(158, 62, 94, 0.5);
+      }
+
+      .bloom .ring {
+        transform: scale(0.1) rotate(-32deg);
+        opacity: 0;
+        transform-box: fill-box;
+        transform-origin: 50% 50%;
+      }
+
+      .garden--alive .bloom--rose .ring {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+        transition:
+          transform 0.95s cubic-bezier(0.3, 1.45, 0.45, 1) calc(var(--gd, 0.4s) + 1.25s + var(--ri, 0) * 0.17s),
+          opacity 0.5s ease calc(var(--gd, 0.4s) + 1.25s + var(--ri, 0) * 0.17s);
+      }
+
+      .bud-shell {
+        fill: url(#gRoseB);
+      }
+
+      .bud-core {
+        fill: url(#gRoseA);
+      }
+
+      .bud-sepal {
+        fill: url(#gLeaf);
+      }
+
+      .bloom--bud {
+        transform: scale(0.15);
+        opacity: 0;
+        transform-box: fill-box;
+        transform-origin: 50% 92%;
+      }
+
+      .garden--alive .bloom--bud {
+        transform: scale(1);
+        opacity: 1;
+        transition:
+          transform 0.9s cubic-bezier(0.3, 1.45, 0.45, 1) calc(var(--gd, 0.4s) + 1.2s),
+          opacity 0.5s ease calc(var(--gd, 0.4s) + 1.2s);
+      }
+
+      .lily-petal__shape {
+        fill: url(#gLilyPk);
+        stroke: rgba(198, 84, 122, 0.35);
+        stroke-width: 0.6;
+      }
+
+      .lily-petal--back .lily-petal__shape {
+        fill-opacity: 0.92;
+      }
+
+      .lily-petal__stripe {
+        fill: rgba(255, 96, 148, 0.5);
+      }
+
+      .lily-petal__dots {
+        fill: #c2265a;
+        opacity: 0;
+      }
+
+      .garden__plant--star .lily-petal__dots {
+        opacity: 0.75;
+      }
+
+      .garden__plant--white .lily-petal__shape {
+        fill: url(#gLilyW);
+        stroke: rgba(214, 196, 224, 0.4);
+      }
+
+      .garden__plant--white .lily-petal__stripe {
+        fill: rgba(236, 228, 255, 0.4);
+      }
+
+      .lily-petal {
+        transform: rotate(var(--pc, 0deg)) scale(0.35, 0.5);
+        opacity: 0;
+        transform-box: fill-box;
+        transform-origin: 50% 100%;
+      }
+
+      .garden--alive .lily-petal {
+        transform: rotate(0deg) scale(1);
+        opacity: 1;
+        transition:
+          transform 1.1s cubic-bezier(0.32, 1.3, 0.5, 1) calc(var(--gd, 0.4s) + 1.3s + var(--pi, 0) * 0.09s),
+          opacity 0.55s ease calc(var(--gd, 0.4s) + 1.3s + var(--pi, 0) * 0.09s);
+      }
+
+      .filament {
+        fill: none;
+        stroke: #efe3d2;
+        stroke-width: 1.2;
+        stroke-linecap: round;
+      }
+
+      .filament--pistil {
+        stroke: #e8d9c4;
+        stroke-width: 1.5;
+      }
+
+      .anther {
+        fill: url(#gAnther);
+      }
+
+      .stigma {
+        fill: #b9cf7a;
+      }
+
+      .stamens {
+        transform: scale(0.2, 0.1);
+        opacity: 0;
+        transform-box: fill-box;
+        transform-origin: 50% 0%;
+      }
+
+      .garden--alive .stamens {
+        transform: scale(1);
+        opacity: 1;
+        transition:
+          transform 0.9s cubic-bezier(0.3, 1.3, 0.5, 1) calc(var(--gd, 0.4s) + 2.05s),
+          opacity 0.5s ease calc(var(--gd, 0.4s) + 2.05s);
+      }
+
+      .garden__ff {
+        position: absolute;
+        inset: 0;
+      }
+
+      .ff {
+        position: absolute;
+        bottom: var(--fy);
+        left: var(--fx);
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: rgba(var(--fc), 0.95);
+        box-shadow:
+          0 0 7px 2px rgba(var(--fc), 0.55),
+          0 0 20px 7px rgba(var(--fc), 0.18);
+        animation:
+          ff-float var(--fd, 12s) ease-in-out var(--fdl, 0s) infinite,
+          ff-flicker 3.6s ease-in-out var(--fdl, 0s) infinite;
+      }
+
+      .garden:not(.garden--alive) .plant__sway,
+      .garden:not(.garden--alive) .grass__layer,
+      .garden:not(.garden--alive) .ff {
+        animation-play-state: paused;
+      }
+
+      .garden:not(.garden--alive) .ff {
+        visibility: hidden;
+      }
+
+      @keyframes plant-sway {
+        from {
+          transform: rotate(-1.7deg);
+        }
+        to {
+          transform: rotate(1.9deg);
+        }
+      }
+
+      @keyframes grass-sway {
+        from {
+          transform: skewX(-2.2deg);
+        }
+        to {
+          transform: skewX(2.6deg);
+        }
+      }
+
+      @keyframes bloom-breathe {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.024) rotate(0.5deg);
+        }
+      }
+
+      @keyframes garden-cheer {
+        from {
+          transform: scale(0.965);
+        }
+        to {
+          transform: scale(1);
+        }
+      }
+
+      @keyframes ff-float {
+        0%,
+        100% {
+          transform: translate3d(0, 0, 0);
+        }
+        24% {
+          transform: translate3d(2.6vw, -4.5vh, 0);
+        }
+        50% {
+          transform: translate3d(-2.1vw, -8.5vh, 0);
+        }
+        76% {
+          transform: translate3d(1.7vw, -3.5vh, 0);
+        }
+      }
+
+      @keyframes ff-flicker {
+        0%,
+        100% {
+          opacity: 0.12;
+        }
+        28% {
+          opacity: 0.95;
+        }
+        52% {
+          opacity: 0.3;
+        }
+        74% {
+          opacity: 0.85;
+        }
+      }
+
+      @media (max-width: 820px) {
+        .sky__nebula {
+          filter: blur(31px);
+        }
+
+        .garden__plant {
+          --hm: 0.86;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+          transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+        }
+
+        .fpetal,
+        .ff {
+          display: none;
+        }
+
+        .plant__sway,
+        .grass__layer,
+        .garden--alive .bloom,
+        .garden--alive .garden__plants {
+          animation: none !important;
+        }
+
+        .reveal {
+          opacity: 1;
+          transform: rotate(var(--tilt, 0deg));
+          filter: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="sky" aria-hidden="true">
+      <div class="sky__sunset"></div>
+      <canvas id="stars"></canvas>
+      <div class="sky__nebula sky__nebula--violet"></div>
+      <div class="sky__nebula sky__nebula--gold"></div>
+      <div class="sky__nebula sky__nebula--rose"></div>
+      <div class="sky__grain"></div>
+      <div class="sky__vignette"></div>
+      <i class="fpetal" style="--px: 10%; --pd: 13s; --pdl: 0s; --psc: 0.9"></i>
+      <i class="fpetal" style="--px: 28%; --pd: 15s; --pdl: 4.5s; --psc: 1.1"></i>
+      <i class="fpetal" style="--px: 47%; --pd: 12.5s; --pdl: 8s; --psc: 0.8"></i>
+      <i class="fpetal" style="--px: 66%; --pd: 14s; --pdl: 2.2s; --psc: 1"></i>
+      <i class="fpetal" style="--px: 84%; --pd: 13.5s; --pdl: 6.3s; --psc: 0.9"></i>
+      <i class="fpetal" style="--px: 94%; --pd: 15.5s; --pdl: 10s; --psc: 1.05"></i>
+    </div>
+
+    <div class="progressline" aria-hidden="true"><div id="progressFill"></div></div>
+
+    <main class="page">
+      <section class="hero">
+        <span class="hero__badge">25.–27. Juli · Nürnberg</span>
+        <p class="hero__eyebrow">✦ Date Nr. 2 ✦</p>
+        <h1></h1>
+        <p>
+          Willst du mit mir auf ein zweites Date, die frage muss nochmal sein haha?
+        </p>
+        <div class="duo">
+          <button type="button" class="btn-ja" id="btnJa">Ja ✦</button>
+          <button type="button" class="btn-nein" id="btnNein">Nein</button>
+        </div>
+        <p class="hero__hint">Los geht’s ↓</p>
+      </section>
+
+      <section class="card reveal locked" id="sec-tag">
+        <h2>Wann sehen wir uns?</h2>
+        <p class="card__hint">25., 26. oder 27. Juli – kannst auch mehrer wählen.</p>
+        <div class="day-grid" id="optDays" data-multi>
+          <button type="button" class="opt day" aria-pressed="false" data-value="Samstag, 25.07.">
+            <strong>Samstag</strong>
+            <span>25.07.</span>
+            <span class="opt__check">✦</span>
+          </button>
+          <button type="button" class="opt day" aria-pressed="false" data-value="Sonntag, 26.07.">
+            <strong>Sonntag</strong>
+            <span>26.07.</span>
+            <span class="opt__check">✦</span>
+          </button>
+          <button type="button" class="opt day" aria-pressed="false" data-value="Montag, 27.07.">
+            <strong>Montag</strong>
+            <span>27.07.</span>
+            <span class="opt__check">✦</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="card reveal locked" id="sec-zeit">
+        <h2>Und wie lange?</h2>
+        <p class="card__hint">
+          Du bist ja mit deiner Freundin da. Wie viel Zeit passt für euch beide weil wäre doof wenn sie so ein ganzen Tag alleine wäre?
+          Ich freu mich über jede Minute mit dir.
+        </p>
+        <div class="stack" id="optZeit">
+          <button type="button" class="opt row" aria-pressed="false" data-value="Ein paar Stunden">
+            <span class="opt__check">✦</span>
+            <strong>Ein paar Stunden</strong>
+          </button>
+          <button type="button" class="opt row" aria-pressed="false" data-value="Ein halber Tag">
+            <span class="opt__check">✦</span>
+            <strong>Ein halber Tag</strong>
+          </button>
+          <button type="button" class="opt row" aria-pressed="false" data-value="Ein ganzer Tag – gern bis in den Abend">
+            <span class="opt__check">✦</span>
+            <strong>Ein ganzer Tag – gern bis in den Abend</strong>
+          </button>
+        </div>
+        <div class="field">
+          <label for="zeitDetails">Wenn du magst, genauer:</label>
+          <input type="text" id="zeitDetails" placeholder="z. B. eher nachmittags, ab 16 Uhr …" />
+        </div>
+      </section>
+
+      <section class="card reveal locked" id="sec-essen">
+        <h2>Ich lade dich zum Essen ein.</h2>
+        <p class="card__hint">Drei Ideen – such dir aus, wonach dir ist.</p>
+        <div class="stack" id="optEssen">
+          <button type="button" class="opt bigopt" aria-pressed="false" data-value="Nürnberger Döner (Rathenauplatz)">
+            <span class="bigopt__head">
+              <span class="opt__check">✦</span>
+              <strong>Nürnberger Döner</strong>
+              <span class="bigopt__tag">unkompliziert</span>
+            </span>
+            <p>einer der besten Döner, die ich kenne.</p>
+          </button>
+          <button type="button" class="opt bigopt" aria-pressed="false" data-value="Pomodoro in Feucht (italienisch)">
+            <span class="bigopt__head">
+              <span class="opt__check">✦</span>
+              <strong>Pomodoro in Feucht</strong>
+              <span class="bigopt__tag">italienisch</span>
+            </span>
+            <p>
+              Ich finde hier gibt es die beste Pizza leider haben die am Montag zu
+            </p>
+          </button>
+          <button type="button" class="opt bigopt" aria-pressed="false" data-value="Trödelstuben (fränkisch, Altstadt)">
+            <span class="bigopt__head">
+              <span class="opt__check">✦</span>
+              <strong>Bar Celona</strong>
+              <span class="bigopt__tag">Bar</span>
+            </span>
+            <p>
+              die Finca ist die, die ich dir in Hof gezeigt habe direkt an der Pegnitz
+            </p>
+          </button>
+        </div>
+      </section>
+
+      <section class="card reveal locked" id="sec-programm">
+        <h2>Highlight</h2>
+        <p class="card__hint">
+          Zwei Ideen hätte ich. Beide oder eine schön wird’s so oder so.
+        </p>
+        <div class="stack" id="optProgramm" data-multi>
+          <button type="button" class="opt bigopt" aria-pressed="false" data-value="Sterne gucken an der Mariahilfkirche (Neumarkt)">
+            <span class="bigopt__head">
+              <span class="opt__check">✦</span>
+              <strong>Sterne gucken in Neumarkt</strong>
+              <span class="bigopt__tag">abends</span>
+            </span>
+            <p>
+              Wir fahren abends zur Mariahilfkirche nach Neumarkt. Dort oben ist es
+              wunderschön, und man sieht die Sterne richtig gut. Die Decke pack ich ein.
+            </p>
+          </button>
+          <button type="button" class="opt bigopt" aria-pressed="false" data-value="Gassi-Runde mit Hund &amp; Schwarzachklamm">
+            <span class="bigopt__head">
+              <span class="opt__check">✦</span>
+              <strong>Gassi-Runde &amp; Schwarzachklamm</strong>
+              <span class="bigopt__tag">draußen</span>
+            </span>
+            <p>
+              Eine Runde mit Loki und ein Abstecher in die Schwarzachklamm 
+            </p>
+          </button>
+        </div>
+        <button type="button" class="btn-skip" id="btnSkip">
+          Beides kann man auch gut kompinieren
+        </button>
+      </section>
+
+      <section class="card reveal locked tips" id="tips">
+        <button type="button" class="opt tips__toggle" id="tipsToggle" aria-expanded="false">
+          <strong>Ein paar Nürnberg-Tipps für euch (optional)</strong>
+          <span class="tips__chevron">▾</span>
+        </button>
+        <p class="tips__note">
+          Ein kleines Extra für dich und deine Freundin
+        </p>
+        <div class="tips__body">
+          <div class="tips__inner">
+            <ul>
+              <li>
+                <strong>Kaiserburg</strong>
+                Der kleine Aufstieg lohnt sich: von oben habt ihr die beste Aussicht
+                über die Dächer der Altstadt.
+              </li>
+              <li>
+                <strong>Handwerkerhof am Königstor</strong>
+                Ein Mini-Fachwerkdorf mit kleinen Läden und den berühmten
+                Nürnberger Rostbratwürsten.
+              </li>
+              <li>
+                <strong>Henkersteg &amp; Trödelmarkt</strong>
+                Der vielleicht schönste Spot an der Pegnitz, besonders am Abend.
+              </li>
+              <li>
+                <strong>Albrecht-Dürer-Haus</strong>
+                Kurz Kultur tanken, direkt unterhalb der Burg in einer der schönsten
+                Ecken der Altstadt.
+              </li>
+              <li>
+                <strong>Abendspaziergang an der Stadtmauer</strong>
+                Einmal an der alten Mauer entlang, wenn die Lichter angehen
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="card reveal locked" id="sec-wuensche">
+        <h2>Noch was auf dem Herzen?</h2>
+        <p class="card__hint">Wünsche, eigene Ideen schreib’s mir einfach.</p>
+        <div class="field">
+          <textarea id="wuensche" aria-label="Wünsche" placeholder="Was dir wichtig ist …"></textarea>
+        </div>
+      </section>
+
+      <section class="card reveal locked send" id="sec-send">
+        <h2>Das war’s schon. ✦</h2>
+        <p class="card__hint">
+          Ein Tipp, und deine Antworten landen als WhatsApp-Nachricht bei mir.
+        </p>
+        <p class="send__error" id="sendError">
+          Verrätst du mir noch, welcher Tag dir passt? ✦
+        </p>
+        <button type="button" class="btn btn--primary" id="btnSend">Antworten abschicken ✦</button>
+        <button type="button" class="btn btn--ghost" id="btnCopy">Antworten kopieren</button>
+        <p class="send__note">
+          Es wird nichts automatisch verschickt – WhatsApp öffnet sich nur mit der
+          fertigen Nachricht. Falls es nicht aufgeht: einfach kopieren und im Chat einfügen.
+        </p>
+      </section>
+
+      <footer class="footer reveal locked" id="footer">✦ Ich freu mich auf dich ✦</footer>
+    </main>
+
+    <div class="garden locked" id="garden" aria-hidden="true"></div>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <noscript>
+      <div class="noscript-message">
+        <p>Für diese kleine Einladung muss JavaScript aktiviert sein.</p>
+      </div>
+    </noscript>
+
+    <script>
+      (() => {
+        "use strict";
+
+        // Hier deine WhatsApp-Nummer eintragen, nur Ziffern mit Ländercode,
+        // z. B. "4915112345678". Bleibt sie leer, öffnet WhatsApp die
+        // Kontaktauswahl und sie sucht dich selbst aus ihrer Liste aus.
+        const WHATSAPP_NUMMER = String.fromCharCode(52,57,49,55,50,52,49,51,55,52,48,55);
+
+        const $ = (selector, root = document) => root.querySelector(selector);
+        const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+        const TAU = Math.PI * 2;
+
+        const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
+        const lerp = (from, to, amount) => from + (to - from) * amount;
+
+        function easeInOutQuad(value) {
+          return value < 0.5 ? 2 * value * value : 1 - ((-2 * value + 2) ** 2) / 2;
+        }
+
+        function staggered(raw, delay, duration) {
+          if (raw <= 0) return 0;
+          if (raw >= 1) return 1;
+          return easeInOutQuad(clamp((raw - delay) / duration));
+        }
+
+        function smoothstep(start, end, value) {
+          const progress = clamp((value - start) / (end - start));
+          return progress * progress * (3 - 2 * progress);
+        }
+
+        function createRandom(seed = 90210) {
+          let value = seed >>> 0;
+          return () => {
+            value += 0x6d2b79f5;
+            let result = value;
+            result = Math.imul(result ^ (result >>> 15), result | 1);
+            result ^= result + Math.imul(result ^ (result >>> 7), result | 61);
+            return ((result ^ (result >>> 14)) >>> 0) / 4294967296;
+          };
+        }
+
+        /* ─── Universum: Galaxie, Rose & Lilie aus Punkten ─────────── */
+
+        const canvas = $("#stars");
+        const context = canvas.getContext("2d", { alpha: true });
+
+        const state = {
+          width: 0,
+          height: 0,
+          particles: [],
+          backgroundStars: [],
+          startTime: performance.now(),
+          lastRender: 0,
+          lastTime: performance.now(),
+          fromForm: "galaxy",
+          toForm: "galaxy",
+          morphStart: -1e9,
+          pendingForm: null,
+          celebration: [],
+        };
+        const MORPH_MS = 3200;
+        let resizeTimer = null;
+
+        // Silhouetten (100×100-Raum): Stiel → Blätter → Blüte.
+        // So wächst die Blume beim Formen von unten nach oben.
+        const FLOWER_PATHS = {
+          rose:
+            "M50 98 C48 88 52 78 50 66 " +
+            "M50 84 C42 80 36 74 34 68 C40 70 46 76 50 82 Z " +
+            "M50 76 C58 72 64 66 66 60 C60 62 54 68 50 74 Z " +
+            "M50 36 a1 1 0 0 1 2 0 a2 2 0 0 1 -4 0 a3 3 0 0 1 6 0 a4 4 0 0 1 -8 0 a5 5 0 0 1 10 0 a6 6 0 0 1 -12 0 a7 7 0 0 1 14 0 a8 8 0 0 1 -16 0 " +
+            "M50 18 a8 8 0 0 1 12.73 5.27 a8 8 0 0 1 5.27 12.73 a8 8 0 0 1 -5.27 12.73 a8 8 0 0 1 -12.73 5.27 a8 8 0 0 1 -12.73 -5.27 a8 8 0 0 1 -5.27 -12.73 a8 8 0 0 1 5.27 -12.73 a8 8 0 0 1 12.73 -5.27 " +
+            "M50 10 a16 16 0 0 1 24.73 17.97 a16 16 0 0 1 -9.44 29.06 a16 16 0 0 1 -30.58 0 a16 16 0 0 1 -9.44 -29.06 a16 16 0 0 1 24.73 -17.97",
+          lily:
+            "M50 98 C52 88 48 80 50 62 " +
+            "M50 86 C41 82 35 76 32 70 C39 72 46 78 50 84 Z " +
+            "M50 78 C59 74 65 68 68 62 C61 64 54 70 50 76 Z " +
+            "M50 29 Q45.18 18.22 50 6 Q54.82 18.22 50 29 Z " +
+            "M54.33 31.5 Q61.25 21.93 74.25 20 Q66.08 30.29 54.33 31.5 Z " +
+            "M54.33 36.5 Q66.08 37.71 74.25 48 Q61.25 46.07 54.33 36.5 Z " +
+            "M50 39 Q54.82 49.78 50 62 Q45.18 49.78 50 39 Z " +
+            "M45.67 36.5 Q33.92 37.71 25.75 48 Q38.75 46.07 45.67 36.5 Z " +
+            "M45.67 31.5 Q38.75 21.93 25.75 20 Q33.92 30.29 45.67 31.5 Z " +
+            "M50 37 L44 46 M50 37 L50 48 M50 37 L56 46",
+        };
+
+        // Farbsegmente: Anteil an der Gesamt-Pfadlänge
+        const ROSE_PARTS = { stem: 0.219, core: 0.415, ring: 0.646 };
+        const LILY_PARTS = { stem: 0.3, stamens: 0.928 };
+
+        function sampleFlowerPoints(count) {
+          const svgNS = "http://www.w3.org/2000/svg";
+          const svg = document.createElementNS(svgNS, "svg");
+          svg.setAttribute("width", "0");
+          svg.setAttribute("height", "0");
+          svg.style.position = "absolute";
+          svg.style.opacity = "0";
+          svg.style.pointerEvents = "none";
+          const path = document.createElementNS(svgNS, "path");
+          svg.appendChild(path);
+          document.body.appendChild(svg);
+
+          const shapes = {};
+          for (const [name, d] of Object.entries(FLOWER_PATHS)) {
+            path.setAttribute("d", d);
+            const total = path.getTotalLength();
+            const points = [];
+            for (let index = 0; index < count; index += 1) {
+              const point = path.getPointAtLength((index / count) * total);
+              points.push({
+                x: (point.x - 50) / 50,
+                y: (point.y - 50) / 50,
+                t: index / count,
+              });
+            }
+            shapes[name] = points;
+          }
+
+          svg.remove();
+          return shapes;
+        }
+
+        function mixColor(from, to, amount, jitter) {
+          return [
+            Math.round(clamp(lerp(from[0], to[0], amount) + jitter, 0, 255)),
+            Math.round(clamp(lerp(from[1], to[1], amount) + jitter, 0, 255)),
+            Math.round(clamp(lerp(from[2], to[2], amount) + jitter, 0, 255)),
+          ];
+        }
+
+        function buildUniverse() {
+          const random = createRandom();
+          const compact = state.width < 700;
+          const particleCount = compact ? 750 : 1300;
+
+          state.backgroundStars = Array.from({ length: compact ? 70 : 130 }, () => ({
+            x: random(),
+            y: random(),
+            size: 0.35 + random() * 1.1,
+            alpha: 0.16 + random() * 0.6,
+            phase: random() * TAU,
+          }));
+
+          const branches = 3;
+          const spin = 4.4;
+          const randomness = 0.18;
+          const randomnessPower = 3;
+          const inside = [255, 211, 165];
+          const mid = [255, 138, 163];
+          const outside = [116, 129, 255];
+
+          state.particles = Array.from({ length: particleCount }, (_, index) => {
+            const radius = Math.pow(random(), 0.72);
+            const branchAngle = ((index % branches) / branches) * TAU;
+            const spinAngle = radius * spin;
+            const scatter = () =>
+              Math.pow(random(), randomnessPower) *
+              (random() < 0.5 ? 1 : -1) *
+              randomness *
+              (0.25 + radius);
+
+            const jitter = (random() - 0.5) * 26;
+            const galaxyColor =
+              radius < 0.5
+                ? mixColor(inside, mid, radius * 2, jitter)
+                : mixColor(mid, outside, (radius - 0.5) * 2, jitter);
+
+            return {
+              gx: Math.cos(branchAngle + spinAngle) * radius + scatter(),
+              gz: Math.sin(branchAngle + spinAngle) * radius + scatter(),
+              gy: scatter() * 0.6,
+              size: 0.5 + random() * 1.7 + (1 - radius) * 0.7,
+              alpha: 0.38 + random() * 0.62,
+              phase: random() * TAU,
+              galaxyColor,
+              delayGalaxy: random() * 0.38,
+              durGalaxy: 0.3 + random() * 0.26,
+            };
+          });
+
+          // Blumen-Ziele: Punkte entlang der Pfade + gestreute Abweichung
+          const flowerShapes = sampleFlowerPoints(particleCount);
+          const flowerScatter = (radius) =>
+            Math.pow(random(), randomnessPower) *
+            (random() < 0.5 ? 1 : -1) *
+            0.055 *
+            (0.3 + radius * 0.7);
+
+          state.particles.forEach((particle, index) => {
+            const rose = flowerShapes.rose[index];
+            const lily = flowerShapes.lily[index];
+            const roseRadius = Math.hypot(rose.x, rose.y);
+            const lilyRadius = Math.hypot(lily.x, lily.y);
+
+            particle.roseX = rose.x + flowerScatter(roseRadius);
+            particle.roseY = rose.y + flowerScatter(roseRadius);
+            particle.lilyX = lily.x + flowerScatter(lilyRadius);
+            particle.lilyY = lily.y + flowerScatter(lilyRadius);
+            particle.flowerSize =
+              1 + Math.pow(random(), randomnessPower) * (random() < 0.5 ? 1 : -1) * 0.28;
+
+            if (rose.t < ROSE_PARTS.stem) {
+              particle.roseColor = random() > 0.5 ? [110, 214, 148] : [140, 226, 168];
+            } else if (rose.t < ROSE_PARTS.core) {
+              particle.roseColor = [255, 216, 226];
+            } else if (rose.t < ROSE_PARTS.ring) {
+              particle.roseColor = [255, 118, 152];
+            } else {
+              particle.roseColor = [226, 44, 90];
+            }
+
+            if (lily.t < LILY_PARTS.stem) {
+              particle.lilyColor = random() > 0.5 ? [110, 214, 148] : [140, 226, 168];
+            } else if (lily.t >= LILY_PARTS.stamens) {
+              particle.lilyColor = [255, 205, 130];
+            } else {
+              particle.lilyColor = random() > 0.35 ? [255, 242, 247] : [255, 205, 220];
+            }
+
+            particle.delayRose = rose.t * 0.42;
+            particle.durRose = 0.3 + random() * 0.26;
+            particle.delayLily = lily.t * 0.42;
+            particle.durLily = 0.3 + random() * 0.26;
+          });
+        }
+
+        function resizeCanvas() {
+          state.width = window.innerWidth;
+          state.height = window.innerHeight;
+          const dpr = Math.min(window.devicePixelRatio || 1, state.width < 700 ? 1.5 : 2);
+          canvas.width = Math.round(state.width * dpr);
+          canvas.height = Math.round(state.height * dpr);
+          context.setTransform(dpr, 0, 0, dpr, 0, 0);
+          buildUniverse();
+          if (reducedMotion.matches) {
+            renderScene(performance.now(), 0.016);
+          }
+        }
+
+        function centerAnchor() {
+          const minSide = Math.min(state.width, state.height);
+          return {
+            x: state.width * 0.5,
+            y: state.height * 0.42,
+            galaxyScale: minSide * (state.width > 820 ? 0.44 : 0.48),
+            flowerScale: minSide * (state.width > 820 ? 0.34 : 0.38),
+          };
+        }
+
+        function morphTo(form) {
+          if (state.toForm === form) {
+            state.pendingForm = null;
+            return;
+          }
+          const now = performance.now();
+          // Laufende Verwandlung erst (fast) fertig werden lassen
+          if (!reducedMotion.matches && now - state.morphStart < MORPH_MS * 0.85) {
+            state.pendingForm = form;
+            return;
+          }
+          state.fromForm = state.toForm;
+          state.toForm = form;
+          state.morphStart = now;
+          state.pendingForm = null;
+          if (reducedMotion.matches) {
+            state.fromForm = form;
+            renderScene(performance.now(), 0.016);
+          }
+        }
+
+        function delayFor(form, particle) {
+          switch (form) {
+            case "rose":
+              return particle.delayRose;
+            case "lily":
+              return particle.delayLily;
+            default:
+              return particle.delayGalaxy;
+          }
+        }
+
+        function durationFor(form, particle) {
+          switch (form) {
+            case "rose":
+              return particle.durRose;
+            case "lily":
+              return particle.durLily;
+            default:
+              return particle.durGalaxy;
+          }
+        }
+
+        function colorFor(form, particle) {
+          switch (form) {
+            case "rose":
+              return particle.roseColor;
+            case "lily":
+              return particle.lilyColor;
+            default:
+              return particle.galaxyColor;
+          }
+        }
+
+        function drawShootingStars(now) {
+          if (reducedMotion.matches) return;
+          const count = state.width < 700 ? 1 : 2;
+          context.save();
+          context.globalCompositeOperation = "lighter";
+          context.lineCap = "round";
+          for (let index = 0; index < count; index += 1) {
+            const cycle = (((now / 7400 + index * 0.47) % 1) + 1) % 1;
+            if (cycle > 0.13) continue;
+            const local = cycle / 0.13;
+            const x = state.width * (0.08 + index * 0.55) + local * state.width * 0.36;
+            const y = state.height * (0.12 + index * 0.15) + local * state.height * 0.17;
+            const alpha = Math.sin(local * Math.PI) * 0.6;
+            context.strokeStyle = `rgba(199, 222, 255, ${alpha.toFixed(3)})`;
+            context.lineWidth = 1.4;
+            context.beginPath();
+            context.moveTo(x - 90, y - 52);
+            context.lineTo(x, y);
+            context.stroke();
+          }
+          context.restore();
+        }
+
+        function drawFlowerAura(x, y, scale, roseAmount, lilyAmount) {
+          const amount = Math.max(roseAmount, lilyAmount);
+          if (amount <= 0.005) return;
+          const isRose = roseAmount >= lilyAmount;
+          const radius = scale * (1.35 + amount * 0.4);
+          const glow = context.createRadialGradient(x, y, 0, x, y, radius);
+          glow.addColorStop(
+            0,
+            isRose
+              ? `rgba(255, 96, 138, ${(0.17 * amount).toFixed(3)})`
+              : `rgba(255, 226, 214, ${(0.15 * amount).toFixed(3)})`,
+          );
+          glow.addColorStop(
+            0.5,
+            isRose
+              ? `rgba(255, 130, 165, ${(0.09 * amount).toFixed(3)})`
+              : `rgba(255, 205, 190, ${(0.08 * amount).toFixed(3)})`,
+          );
+          glow.addColorStop(1, "rgba(255, 120, 151, 0)");
+          context.fillStyle = glow;
+          context.fillRect(x - radius, y - radius, radius * 2, radius * 2);
+        }
+
+        function drawMiniHeart(x, y, size, alpha) {
+          context.save();
+          context.translate(x, y);
+          context.scale(size / 18, size / 18);
+          context.fillStyle = `rgba(255, 152, 180, ${alpha.toFixed(3)})`;
+          context.beginPath();
+          context.moveTo(0, 5);
+          context.bezierCurveTo(-13, -4, -9, -13, -3, -10);
+          context.bezierCurveTo(0, -9, 0, -6, 0, -5);
+          context.bezierCurveTo(0, -6, 0, -9, 3, -10);
+          context.bezierCurveTo(9, -13, 13, -4, 0, 5);
+          context.fill();
+          context.restore();
+        }
+
+        function spawnCelebration() {
+          if (reducedMotion.matches) return;
+          const random = createRandom(Date.now());
+          const burst = Math.min(state.width, state.height) * 0.27;
+          const originX = state.width * 0.5;
+          const originY = state.height * 0.5;
+          state.celebration = Array.from({ length: state.width < 700 ? 80 : 140 }, (_, index) => {
+            const angle = -Math.PI * (0.08 + random() * 0.84);
+            const speed = 45 + random() * 210;
+            return {
+              x: originX + (random() - 0.5) * burst * 1.3,
+              y: originY + (random() - 0.5) * burst * 0.72,
+              velocityX: Math.cos(angle) * speed + (random() - 0.5) * 45,
+              velocityY: Math.sin(angle) * speed - 25,
+              gravity: 22 + random() * 35,
+              size: 1.6 + random() * 5.5,
+              life: 1,
+              decay: 0.16 + random() * 0.22,
+              heart: index % 9 === 0,
+            };
+          });
+        }
+
+        function drawCelebration(delta) {
+          if (state.celebration.length === 0) return;
+          context.globalCompositeOperation = "lighter";
+          for (const sparkle of state.celebration) {
+            sparkle.x += sparkle.velocityX * delta;
+            sparkle.y += sparkle.velocityY * delta;
+            sparkle.velocityY += sparkle.gravity * delta;
+            sparkle.life -= sparkle.decay * delta;
+            if (sparkle.life <= 0) continue;
+            if (sparkle.heart) {
+              drawMiniHeart(sparkle.x, sparkle.y, sparkle.size * 2.4, sparkle.life * 0.8);
+            } else {
+              const glow = sparkle.size * (0.5 + sparkle.life * 0.5);
+              context.strokeStyle = `rgba(255, 204, 220, ${(sparkle.life * 0.72).toFixed(3)})`;
+              context.lineWidth = Math.max(0.65, sparkle.size * 0.18);
+              context.beginPath();
+              context.moveTo(sparkle.x - glow, sparkle.y);
+              context.lineTo(sparkle.x + glow, sparkle.y);
+              context.moveTo(sparkle.x, sparkle.y - glow);
+              context.lineTo(sparkle.x, sparkle.y + glow);
+              context.stroke();
+            }
+          }
+          context.globalCompositeOperation = "source-over";
+          state.celebration = state.celebration.filter((sparkle) => sparkle.life > 0);
+        }
+
+        function renderScene(now, delta) {
+          const seconds = (now - state.startTime) / 1000;
+          const intro = smoothstep(0, 2.2, seconds);
+          const q = reducedMotion.matches ? 1 : clamp((now - state.morphStart) / MORPH_MS);
+          const qEased = easeInOutQuad(q);
+          const amountOf = (form) =>
+            (state.toForm === form ? qEased : 0) +
+            (state.fromForm === form && state.toForm !== form ? 1 - qEased : 0);
+          const roseAmount = amountOf("rose");
+          const lilyAmount = amountOf("lily");
+          const flowerAmount = Math.max(roseAmount, lilyAmount);
+
+          const anchor = centerAnchor();
+          const rotation = reducedMotion.matches ? 0.6 : (now - state.startTime) * 0.00013;
+          const cos = Math.cos(rotation);
+          const sin = Math.sin(rotation);
+          const bob = reducedMotion.matches ? 0 : Math.sin(now * 0.0006) * 8;
+          const backgroundDim = 1 - flowerAmount * 0.5;
+
+          context.clearRect(0, 0, state.width, state.height);
+
+          for (const star of state.backgroundStars) {
+            const twinkle = reducedMotion.matches
+              ? 0.82
+              : 0.68 + Math.sin(now * 0.0015 + star.phase) * 0.22;
+            context.fillStyle = `rgba(224, 228, 255, ${(star.alpha * twinkle * intro * backgroundDim).toFixed(3)})`;
+            context.beginPath();
+            context.arc(star.x * state.width, star.y * state.height, star.size, 0, TAU);
+            context.fill();
+          }
+
+          drawShootingStars(now);
+          drawFlowerAura(anchor.x, anchor.y + bob, anchor.flowerScale, roseAmount, lilyAmount);
+
+          context.globalCompositeOperation = "lighter";
+          const sameForm = state.fromForm === state.toForm;
+
+          for (const particle of state.particles) {
+            const eased = sameForm
+              ? 1
+              : staggered(q, delayFor(state.toForm, particle), durationFor(state.toForm, particle));
+
+            const flowerScale = anchor.flowerScale * lerp(1, particle.flowerSize, 0.4);
+
+            const positionOf = (form) => {
+              switch (form) {
+                case "rose":
+                  return [
+                    anchor.x + particle.roseX * flowerScale,
+                    anchor.y + bob + particle.roseY * flowerScale,
+                  ];
+                case "lily":
+                  return [
+                    anchor.x + particle.lilyX * flowerScale,
+                    anchor.y + bob + particle.lilyY * flowerScale,
+                  ];
+                default: {
+                  const rx = particle.gx * cos - particle.gz * sin;
+                  const rz = particle.gx * sin + particle.gz * cos;
+                  return [
+                    anchor.x + rx * anchor.galaxyScale,
+                    anchor.y + rz * anchor.galaxyScale * 0.5 + particle.gy * anchor.galaxyScale * 0.25,
+                  ];
+                }
+              }
+            };
+
+            const [fromX, fromY] = sameForm
+              ? positionOf(state.toForm)
+              : positionOf(state.fromForm);
+            const [toX, toY] = positionOf(state.toForm);
+            const x = lerp(fromX, toX, eased);
+            const y = lerp(fromY, toY, eased);
+            if (x < -60 || x > state.width + 60 || y < -60 || y > state.height + 60) continue;
+
+            const formedAmount = state.toForm === "galaxy" ? 1 - eased : eased;
+            const specialAmount =
+              formedAmount * (state.toForm !== "galaxy" || state.fromForm !== "galaxy" ? 1 : 0);
+            const twinkle = reducedMotion.matches
+              ? 0.9
+              : 0.78 + Math.sin(now * 0.0024 + particle.phase) * 0.2;
+            const alpha = Math.min(
+              1,
+              particle.alpha * twinkle * (0.72 + specialAmount * 0.32) * intro,
+            );
+            const radius = particle.size * (0.8 + specialAmount * 0.6);
+
+            const fromColor = colorFor(state.fromForm, particle);
+            const toColor = colorFor(state.toForm, particle);
+            const red = Math.round(lerp(fromColor[0], toColor[0], eased));
+            const green = Math.round(lerp(fromColor[1], toColor[1], eased));
+            const blue = Math.round(lerp(fromColor[2], toColor[2], eased));
+
+            context.fillStyle = `rgba(${red}, ${green}, ${blue}, ${alpha.toFixed(3)})`;
+            context.beginPath();
+            context.arc(x, y, radius, 0, TAU);
+            context.fill();
+          }
+
+          context.globalCompositeOperation = "source-over";
+          drawCelebration(delta);
+        }
+
+        function animate(now) {
+          requestAnimationFrame(animate);
+          if (document.hidden || reducedMotion.matches) return;
+          if (now - state.lastRender < 1000 / 30) return;
+          const delta = Math.min(0.05, Math.max(0.001, (now - state.lastTime) / 1000));
+          state.lastRender = now;
+          state.lastTime = now;
+          if (state.pendingForm && now - state.morphStart >= MORPH_MS * 0.85) {
+            morphTo(state.pendingForm);
+          }
+          renderScene(now, delta);
+        }
+
+        resizeCanvas();
+        requestAnimationFrame(animate);
+        window.addEventListener(
+          "resize",
+          () => {
+            window.clearTimeout(resizeTimer);
+            resizeTimer = window.setTimeout(resizeCanvas, 140);
+          },
+          { passive: true },
+        );
+
+        /* ─── Beim Scrollen: Galaxie → Rose → Lilie → Galaxie ─────── */
+
+        const FORM_MAP = [
+          [".hero", "galaxy"],
+          ["#sec-tag", "galaxy"],
+          ["#sec-zeit", "rose"],
+          ["#sec-essen", "rose"],
+          ["#sec-programm", "lily"],
+          ["#tips", "lily"],
+          ["#sec-wuensche", "galaxy"],
+          ["#sec-send", "galaxy"],
+        ].map(([selector, form]) => [$(selector), form]);
+
+        function updateFormFromScroll() {
+          const viewportCenter = window.innerHeight * 0.5;
+          let bestForm = null;
+          let bestDistance = Infinity;
+          for (const [element, form] of FORM_MAP) {
+            if (!element || element.classList.contains("locked")) continue;
+            const rect = element.getBoundingClientRect();
+            const distance = Math.abs((rect.top + rect.bottom) / 2 - viewportCenter);
+            if (distance < bestDistance) {
+              bestDistance = distance;
+              bestForm = form;
+            }
+          }
+          if (bestForm) {
+            morphTo(bestForm);
+          }
+        }
+
+        window.addEventListener("scroll", updateFormFromScroll, { passive: true });
+
+        /* ─── Blumengarten aufbauen ─────────────────────────────── */
+
+        const PETAL_D =
+          "M0 0 C-17 -5 -27 -20 -22 -38 C-13 -50 13 -50 22 -38 C27 -20 17 -5 0 0 Z";
+        const LEAF_ROSE =
+          '<path class="leaf__blade" d="M0 0 C9 -9 26 -10 36 -2 C28 9 10 10 0 0 Z"/><path class="leaf__vein" d="M2 0 C13 -2 24 -3 33 -2"/>';
+        const LEAF_LILY =
+          '<path class="leaf__blade leaf__blade--lily" d="M0 0 C14 -5 36 -3 48 7 C34 14 12 11 0 0 Z"/>';
+        const LILY_SHAPE =
+          "M0 0 C-11 -18 -13 -50 -4 -72 C-1 -78 1 -78 4 -72 C13 -50 11 -18 0 0 Z";
+        const LILY_STRIPE = "M0 -8 C-2 -26 -2 -46 0 -62 C2 -46 2 -26 0 -8 Z";
+        const LILY_DOTS =
+          '<g class="lily-petal__dots"><circle cx="-2.5" cy="-30" r="1.05"/><circle cx="2.2" cy="-36" r="0.9"/><circle cx="-1.4" cy="-46" r="0.85"/><circle cx="0.4" cy="-24" r="0.95"/></g>';
+
+        function roseRing(cls, angles, scale, ri) {
+          const petals = angles
+            .map(
+              (angle) =>
+                `<path class="rose-petal rose-petal--${cls}" transform="translate(60,70)` +
+                `${angle ? ` rotate(${angle})` : ""}${scale ? ` scale(${scale})` : ""}" d="${PETAL_D}"/>`,
+            )
+            .join("");
+          return `<g class="ring" style="--ri:${ri}">${petals}</g>`;
+        }
+
+        function roseSvg() {
+          return (
+            '<svg viewBox="0 0 120 320" aria-hidden="true">' +
+            '<path class="stem" pathLength="1" d="M62 320 C50 262 70 208 58 150 C54 124 56 96 60 84"/>' +
+            `<g class="leaf" transform="translate(58,238) rotate(-34)">${LEAF_ROSE}</g>` +
+            `<g class="leaf leaf--b" transform="translate(61,182) rotate(214)">${LEAF_ROSE}</g>` +
+            '<g class="bloom bloom--rose">' +
+            roseRing("outer", [0, 60, 120, 180, 240, 300], 0, 0) +
+            roseRing("mid", [36, 108, 180, 252, 324], 0.68, 1) +
+            roseRing("inner", [12, 102, 192, 282], 0.42, 2) +
+            '<g class="ring ring--core" style="--ri:3">' +
+            '<circle class="rose-core" cx="60" cy="70" r="8.5"/>' +
+            '<path class="rose-swirl" d="M60 70 m-5.5 -1.5 a5.5 5.5 0 1 1 3.5 9.5"/>' +
+            '<path class="rose-swirl" d="M60 70 m-2.5 -0.5 a2.8 2.8 0 1 1 1.5 5"/>' +
+            "</g></g></svg>"
+          );
+        }
+
+        function lilySvg() {
+          const positions = [
+            [0, "0deg", 0, true],
+            [120, "-96deg", 1, true],
+            [240, "96deg", 2, true],
+            [60, "-48deg", 3, false],
+            [180, "-150deg", 4, false],
+            [300, "48deg", 5, false],
+          ];
+          const petals = positions
+            .map(
+              ([rot, pc, pi, back]) =>
+                `<g class="lpos" transform="translate(80,96)${rot ? ` rotate(${rot})` : ""}" style="--pc:${pc};--pi:${pi}">` +
+                `<g class="lily-petal${back ? " lily-petal--back" : ""}">` +
+                `<path class="lily-petal__shape" d="${LILY_SHAPE}"/>` +
+                `<path class="lily-petal__stripe" d="${LILY_STRIPE}"/>` +
+                `${back ? "" : LILY_DOTS}</g></g>`,
+            )
+            .join("");
+          return (
+            '<svg viewBox="0 0 160 340" aria-hidden="true">' +
+            '<path class="stem" pathLength="1" d="M78 340 C88 282 72 224 82 168 C86 142 82 116 80 104"/>' +
+            `<g class="leaf" transform="translate(80,252) rotate(-26)">${LEAF_LILY}</g>` +
+            `<g class="leaf leaf--b" transform="translate(79,206) rotate(206)">${LEAF_LILY}</g>` +
+            `<g class="bloom bloom--lily">${petals}` +
+            '<g class="stamens">' +
+            '<path class="filament" d="M80 96 C76 110 68 120 60 126"/>' +
+            '<ellipse class="anther" cx="59" cy="127" rx="4.4" ry="1.8" transform="rotate(-35 59 127)"/>' +
+            '<path class="filament" d="M80 96 C79 112 74 124 68 132"/>' +
+            '<ellipse class="anther" cx="67" cy="133" rx="4.4" ry="1.8" transform="rotate(-18 67 133)"/>' +
+            '<path class="filament" d="M80 96 C82 110 88 122 96 130"/>' +
+            '<ellipse class="anther" cx="97" cy="130" rx="4.4" ry="1.8" transform="rotate(22 97 130)"/>' +
+            '<path class="filament" d="M80 96 C84 108 94 116 103 120"/>' +
+            '<ellipse class="anther" cx="104" cy="120" rx="4.4" ry="1.8" transform="rotate(38 104 120)"/>' +
+            '<path class="filament filament--pistil" d="M80 96 C80 114 79 130 78 142"/>' +
+            '<circle class="stigma" cx="78" cy="143" r="2.7"/>' +
+            "</g></g></svg>"
+          );
+        }
+
+        function budSvg() {
+          return (
+            '<svg viewBox="0 0 90 240" aria-hidden="true">' +
+            '<path class="stem" pathLength="1" d="M46 240 C40 196 52 158 44 120 C42 108 44 98 45 90"/>' +
+            `<g class="leaf" transform="translate(45,178) rotate(-30)"><path class="leaf__blade" d="M0 0 C7 -7 20 -8 28 -1 C21 7 8 8 0 0 Z"/></g>` +
+            '<g class="bloom bloom--bud">' +
+            '<path class="bud-shell" d="M45 90 C33 82 31 60 45 44 C50 60 50 80 45 90 Z"/>' +
+            '<path class="bud-shell" d="M45 90 C57 82 59 60 45 44 C40 60 40 80 45 90 Z"/>' +
+            '<path class="bud-core" d="M45 88 C37 80 37 58 45 48 C53 58 53 80 45 88 Z"/>' +
+            '<path class="bud-sepal" d="M45 92 C36 84 34 68 38 54 C41 68 43 80 45 90 Z"/>' +
+            '<path class="bud-sepal" d="M45 92 C54 84 56 68 52 54 C49 68 47 80 45 90 Z"/>' +
+            '<path class="bud-sepal" d="M45 94 C41 82 42 64 45 56 C48 64 49 82 45 94 Z"/>' +
+            "</g></svg>"
+          );
+        }
+
+        const GARDEN_DEFS =
+          '<svg class="garden__defs" focusable="false" aria-hidden="true"><defs>' +
+          '<linearGradient id="gStem" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#123b24"/><stop offset="0.55" stop-color="#2c7a4b"/><stop offset="1" stop-color="#4fae72"/></linearGradient>' +
+          '<linearGradient id="gLeaf" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#175031"/><stop offset="1" stop-color="#5cbd80"/></linearGradient>' +
+          '<linearGradient id="gRoseA" x1="0.5" y1="1" x2="0.5" y2="0"><stop offset="0" stop-color="#87082c"/><stop offset="0.55" stop-color="#d61e53"/><stop offset="0.88" stop-color="#ff7897"/><stop offset="1" stop-color="#ffb3c4"/></linearGradient>' +
+          '<linearGradient id="gRoseB" x1="0.5" y1="1" x2="0.5" y2="0"><stop offset="0" stop-color="#b01243"/><stop offset="0.6" stop-color="#f04a78"/><stop offset="1" stop-color="#ffc1ce"/></linearGradient>' +
+          '<radialGradient id="gRoseCore" cx="0.5" cy="0.42" r="0.7"><stop offset="0" stop-color="#ffd7e0"/><stop offset="0.45" stop-color="#ff6b93"/><stop offset="1" stop-color="#8f0d30"/></radialGradient>' +
+          '<linearGradient id="gRosePkA" x1="0.5" y1="1" x2="0.5" y2="0"><stop offset="0" stop-color="#b44a6e"/><stop offset="0.55" stop-color="#ec7ba0"/><stop offset="1" stop-color="#ffd2de"/></linearGradient>' +
+          '<linearGradient id="gRosePkB" x1="0.5" y1="1" x2="0.5" y2="0"><stop offset="0" stop-color="#cf6389"/><stop offset="1" stop-color="#ffe3ec"/></linearGradient>' +
+          '<radialGradient id="gRosePkCore" cx="0.5" cy="0.42" r="0.7"><stop offset="0" stop-color="#fff0f5"/><stop offset="0.45" stop-color="#ff9eb5"/><stop offset="1" stop-color="#b44a6e"/></radialGradient>' +
+          '<linearGradient id="gLilyPk" x1="0.5" y1="1" x2="0.5" y2="0"><stop offset="0" stop-color="#ff5f93"/><stop offset="0.3" stop-color="#ff9eb5"/><stop offset="0.62" stop-color="#ffd9e4"/><stop offset="1" stop-color="#fff6fa"/></linearGradient>' +
+          '<linearGradient id="gLilyW" x1="0.5" y1="1" x2="0.5" y2="0"><stop offset="0" stop-color="#f6dee8"/><stop offset="0.45" stop-color="#fdf7f9"/><stop offset="0.85" stop-color="#f6f1ff"/><stop offset="1" stop-color="#ffffff"/></linearGradient>' +
+          '<linearGradient id="gAnther" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8a44a"/><stop offset="1" stop-color="#7c4a14"/></linearGradient>' +
+          "</defs></svg>";
+
+        const GRASS_SVG =
+          '<svg class="garden__grass" viewBox="0 0 1200 132" preserveAspectRatio="xMidYMax slice" aria-hidden="true">' +
+          '<g class="grass__layer grass__layer--back"><path d="M35 132 C33 118 34 104 39 92"/><path d="M120 132 C118 118 119 108 115 96"/><path d="M205 132 C203 118 204 102 210 90"/><path d="M300 132 C298 118 299 110 294 98"/><path d="M415 132 C413 118 414 106 419 94"/><path d="M520 132 C518 118 519 112 515 100"/><path d="M640 132 C638 118 639 104 645 92"/><path d="M760 132 C758 118 759 110 754 98"/><path d="M880 132 C878 118 879 106 884 94"/><path d="M1000 132 C998 118 999 112 995 100"/><path d="M1105 132 C1103 118 1104 108 1109 96"/></g>' +
+          '<g class="grass__layer grass__layer--mid"><path d="M58 132 C55 116 56 94 52 78"/><path d="M140 132 C137 116 138 100 147 84"/><path d="M235 132 C232 116 233 92 227 76"/><path d="M330 132 C327 116 328 102 336 86"/><path d="M428 132 C425 116 426 96 421 80"/><path d="M540 132 C537 116 538 104 548 88"/><path d="M660 132 C657 116 658 94 654 78"/><path d="M775 132 C772 116 773 100 782 84"/><path d="M895 132 C892 116 893 96 887 80"/><path d="M1010 132 C1007 116 1008 104 1016 88"/><path d="M1120 132 C1117 116 1118 98 1113 82"/></g>' +
+          '<g class="grass__layer grass__layer--front"><path d="M18 132 C15 112 17 84 25 66"/><path d="M92 132 C89 112 90 76 84 58"/><path d="M176 132 C173 112 175 90 182 72"/><path d="M268 132 C265 112 266 78 261 60"/><path d="M372 132 C369 112 371 86 381 68"/><path d="M470 132 C467 112 468 74 464 56"/><path d="M585 132 C582 112 584 88 593 70"/><path d="M700 132 C697 112 698 80 691 62"/><path d="M820 132 C817 112 818 76 827 58"/><path d="M950 132 C947 112 948 84 944 66"/><path d="M1070 132 C1067 112 1069 78 1078 60"/><path d="M1170 132 C1167 112 1168 88 1163 70"/></g></svg>';
+
+        const PLANTS = [
+          { svg: lilySvg, cls: "garden__plant--lily garden__plant--white", h: "38vh", pl: "4%", gd: 0.5, sw: 8.2, swd: -3.4 },
+          { svg: roseSvg, cls: "garden__plant--rose", h: "33vh", pl: "20%", gd: 0.8, sw: 6.9, swd: -1.1 },
+          { svg: budSvg, cls: "garden__plant--bud", h: "22vh", pl: "36%", gd: 1.4, sw: 7.8, swd: -4.6 },
+          { svg: lilySvg, cls: "garden__plant--lily garden__plant--star", h: "41vh", pl: "46%", gd: 0.65, sw: 8.6, swd: -2.8 },
+          { svg: roseSvg, cls: "garden__plant--rose garden__plant--flip", h: "31vh", pl: "66%", gd: 1.0, sw: 7.1, swd: -3.9 },
+          { svg: roseSvg, cls: "garden__plant--rose garden__plant--pink", h: "29vh", pl: "84%", gd: 1.2, sw: 7.5, swd: -2.4 },
+        ];
+
+        const FIREFLIES = [
+          [6, 52, 10.5, 0.4, "255,216,150"],
+          [14, 24, 13, 2.1, "255,216,150"],
+          [23, 64, 11.5, 4.4, "255,178,204"],
+          [31, 36, 14, 1.2, "255,216,150"],
+          [42, 58, 12, 3.2, "255,216,150"],
+          [52, 20, 15, 0.9, "255,178,204"],
+          [61, 47, 11, 5.3, "255,216,150"],
+          [78, 30, 10, 4, "255,178,204"],
+          [86, 55, 12.5, 1.6, "255,216,150"],
+          [48, 78, 11.8, 6.1, "255,178,204"],
+        ];
+
+        const garden = $("#garden");
+
+        function buildGarden() {
+          const plants = PLANTS.map(
+            (plant) =>
+              `<div class="garden__plant ${plant.cls}" style="--h:${plant.h};--pl:${plant.pl};--gd:${plant.gd}s;--sw:${plant.sw}s;--swd:${plant.swd}s">` +
+              `<div class="plant__sway">${plant.svg()}</div></div>`,
+          ).join("");
+          const flies = FIREFLIES.map(
+            ([fx, fy, fd, fdl, fc]) =>
+              `<span class="ff" style="--fx:${fx}%;--fy:${fy}%;--fd:${fd}s;--fdl:${fdl}s;--fc:${fc}"></span>`,
+          ).join("");
+          garden.innerHTML =
+            GARDEN_DEFS +
+            '<div class="garden__glow"></div>' +
+            `<div class="garden__plants">${plants}</div>` +
+            GRASS_SVG +
+            `<div class="garden__ff">${flies}</div>`;
+        }
+
+        buildGarden();
+
+        function armGardenWatch() {
+          const check = () => {
+            if (garden.classList.contains("garden--alive")) return;
+            const rect = garden.getBoundingClientRect();
+            if (rect.top < window.innerHeight * 1.05) {
+              garden.classList.add("garden--alive");
+              window.removeEventListener("scroll", check);
+            }
+          };
+          window.addEventListener("scroll", check, { passive: true });
+          check();
+        }
+
+        /* ─── Auswahl & Abschnitte nacheinander ─────────────────── */
+
+        const groups = {
+          tag: $("#optDays"),
+          zeit: $("#optZeit"),
+          essen: $("#optEssen"),
+          programm: $("#optProgramm"),
+        };
+
+        const UNLOCK_NEXT = { tag: "#sec-zeit", zeit: "#sec-essen", essen: "#sec-programm" };
+
+        function selectedValues(group) {
+          return $$('.opt[aria-pressed="true"]', group).map((btn) => btn.dataset.value);
+        }
+
+        function unlockSection(selector, scroll) {
+          const element = $(selector);
+          if (!element || !element.classList.contains("locked")) return;
+          element.classList.remove("locked");
+          void element.offsetWidth;
+          element.classList.add("is-visible");
+          window.setTimeout(updateFormFromScroll, 120);
+          if (scroll) {
+            window.setTimeout(() => {
+              element.scrollIntoView({
+                behavior: reducedMotion.matches ? "auto" : "smooth",
+                block: "center",
+              });
+            }, 80);
+          }
+        }
+
+        let restUnlocked = false;
+
+        function unlockRest() {
+          if (restUnlocked) return;
+          restUnlocked = true;
+          ["#tips", "#sec-wuensche", "#sec-send", "#footer"].forEach((selector, index) => {
+            window.setTimeout(() => unlockSection(selector, index === 0), index * 200);
+          });
+          $("#btnSkip").style.display = "none";
+          garden.classList.remove("locked");
+          armGardenWatch();
+        }
+
+        function setupGroup(key, group) {
+          const multi = group.hasAttribute("data-multi");
+          $$(".opt", group).forEach((button) => {
+            button.addEventListener("click", () => {
+              const wasPressed = button.getAttribute("aria-pressed") === "true";
+              if (!multi) {
+                $$(".opt", group).forEach((other) => other.setAttribute("aria-pressed", "false"));
+              }
+              button.setAttribute("aria-pressed", String(!wasPressed));
+              updateProgress();
+              if (selectedValues(group).length > 0) {
+                if (UNLOCK_NEXT[key]) {
+                  unlockSection(UNLOCK_NEXT[key], true);
+                }
+                if (key === "programm") {
+                  unlockRest();
+                }
+              }
+            });
+          });
+        }
+
+        Object.entries(groups).forEach(([key, group]) => setupGroup(key, group));
+
+        $("#btnSkip").addEventListener("click", unlockRest);
+
+        /* ─── Ja / Nein: „Nein“ lässt sich nicht erwischen ─────────── */
+
+        const jaBtn = $("#btnJa");
+        const neinBtn = $("#btnNein");
+        let jaSaid = false;
+        let dodges = 0;
+        let lastDodge = 0;
+
+        function dodge(event) {
+          // Immer abbrechen – sonst macht Android aus dem Tipper noch einen
+          // Klick, der auf einem nachgerückten Element landen kann
+          if (event.cancelable) event.preventDefault();
+          const now = performance.now();
+          if (now - lastDodge < 80) return;
+          lastDodge = now;
+          const width = neinBtn.offsetWidth || 120;
+          const height = neinBtn.offsetHeight || 52;
+          if (!neinBtn.classList.contains("fleeing")) {
+            const rect = neinBtn.getBoundingClientRect();
+            // Platzhalter einsetzen, damit „Ja“ nicht unter den Finger rückt
+            const ghost = document.createElement("span");
+            ghost.style.width = `${Math.round(rect.width)}px`;
+            ghost.style.minHeight = `${Math.round(rect.height)}px`;
+            ghost.style.visibility = "hidden";
+            neinBtn.parentNode.insertBefore(ghost, neinBtn);
+            neinBtn.style.width = `${Math.round(rect.width)}px`;
+            neinBtn.style.left = `${Math.round(rect.left)}px`;
+            neinBtn.style.top = `${Math.round(rect.top)}px`;
+            neinBtn.classList.add("fleeing");
+            // Startposition rendern lassen, damit der Sprung animiert
+            void neinBtn.offsetWidth;
+          }
+          dodges += 1;
+          const pad = 14;
+          const minY = 60;
+          const maxX = Math.max(pad + 1, window.innerWidth - width - pad);
+          const maxY = Math.max(minY + 1, window.innerHeight - height - pad);
+          const x = pad + Math.random() * (maxX - pad);
+          const y = minY + Math.random() * (maxY - minY);
+          neinBtn.style.left = `${Math.round(x)}px`;
+          neinBtn.style.top = `${Math.round(y)}px`;
+          neinBtn.style.transform = `rotate(${(Math.random() * 10 - 5).toFixed(1)}deg)`;
+          // "Ja" wird mit jedem Fluchtversuch ein bisschen überzeugender
+          if (!jaSaid) {
+            jaBtn.style.transform = `scale(${Math.min(1.3, 1 + dodges * 0.05).toFixed(2)})`;
+          }
+        }
+
+        ["pointerdown", "mouseenter", "touchstart", "click"].forEach((type) =>
+          neinBtn.addEventListener(type, dodge, { passive: false }),
+        );
+
+        jaBtn.addEventListener("click", () => {
+          if (jaSaid) return;
+          // Kein versehentliches „Ja“ direkt nach einem Nein-Fluchtversuch
+          if (performance.now() - lastDodge < 400) return;
+          jaSaid = true;
+          jaBtn.classList.add("is-chosen");
+          jaBtn.style.transform = "scale(1.06)";
+          neinBtn.style.display = "none";
+          spawnCelebration();
+          unlockSection("#sec-tag", true);
+        });
+
+        /* ─── Fortschrittslinie ─────────────────────────────── */
+
+        const progressFill = $("#progressFill");
+
+        function updateProgress() {
+          const total = Object.keys(groups).length;
+          const count = Object.values(groups).filter(
+            (group) => selectedValues(group).length > 0,
+          ).length;
+          progressFill.style.width = `${(count / total) * 100}%`;
+        }
+
+        updateProgress();
+
+        /* ─── Nürnberg-Tipps ─────────────────────────────── */
+
+        const tips = $("#tips");
+        const tipsToggle = $("#tipsToggle");
+        tipsToggle.addEventListener("click", () => {
+          const open = tips.classList.toggle("open");
+          tipsToggle.setAttribute("aria-expanded", String(open));
+        });
+
+        /* ─── Nachricht bauen & verschicken ─────────────────────────── */
+
+        function buildMessage() {
+          const days = selectedValues(groups.tag);
+          const zeit = selectedValues(groups.zeit)[0] || "";
+          const essen = selectedValues(groups.essen)[0] || "";
+          const programm = selectedValues(groups.programm);
+          const zeitDetails = $("#zeitDetails").value.trim();
+          const wuensche = $("#wuensche").value.trim();
+
+          const lines = ["✦ Date Nr. 2 – meine Antworten ✦", ""];
+          if (jaSaid) {
+            lines.push("Zweites Date: Ja ✦");
+          }
+          lines.push(`Tag: ${days.join(" oder ")}`);
+          lines.push(`Zeit: ${zeit || "(lass ich noch offen)"}`);
+          if (zeitDetails) {
+            lines.push(`Zeit-Details: ${zeitDetails}`);
+          }
+          lines.push(`Essen: ${essen || "(lass ich noch offen)"}`);
+          lines.push(
+            `Programm: ${programm.length ? programm.join(" + ") : "Lassen wir uns treiben"}`,
+          );
+          if (wuensche) {
+            lines.push(`Wünsche: ${wuensche}`);
+          }
+          return lines.join("\n");
+        }
+
+        function validate() {
+          if (selectedValues(groups.tag).length > 0) {
+            $("#sendError").classList.remove("is-visible");
+            return true;
+          }
+          $("#sendError").classList.add("is-visible");
+          const dayCard = $("#sec-tag");
+          dayCard.classList.remove("attention");
+          void dayCard.offsetWidth;
+          dayCard.classList.add("attention");
+          dayCard.scrollIntoView({ behavior: "smooth", block: "center" });
+          return false;
+        }
+
+        const toast = $("#toast");
+        let toastTimer = null;
+
+        function showToast(message) {
+          toast.textContent = message;
+          toast.classList.add("is-visible");
+          window.clearTimeout(toastTimer);
+          toastTimer = window.setTimeout(() => toast.classList.remove("is-visible"), 2600);
+        }
+
+        $("#btnSend").addEventListener("click", () => {
+          if (!validate()) return;
+          spawnCelebration();
+          const message = buildMessage();
+          const base = WHATSAPP_NUMMER ? `https://wa.me/${WHATSAPP_NUMMER}` : "https://wa.me/";
+          const url = `${base}?text=${encodeURIComponent(message)}`;
+          const opened = window.open(url, "_blank", "noopener");
+          if (!opened) {
+            window.location.href = url;
+          }
+        });
+
+        $("#btnCopy").addEventListener("click", async () => {
+          if (!validate()) return;
+          const message = buildMessage();
+          let copied = false;
+          try {
+            await navigator.clipboard.writeText(message);
+            copied = true;
+          } catch {
+            const helper = document.createElement("textarea");
+            helper.value = message;
+            helper.setAttribute("readonly", "");
+            helper.style.position = "fixed";
+            helper.style.opacity = "0";
+            document.body.appendChild(helper);
+            helper.select();
+            try {
+              copied = document.execCommand("copy");
+            } catch {
+              copied = false;
+            }
+            helper.remove();
+          }
+          if (copied) {
+            spawnCelebration();
+          }
+          showToast(
+            copied
+              ? "Kopiert! Jetzt nur noch bei WhatsApp einfügen ✦"
+              : "Kopieren ging nicht – markiere den Text bitte von Hand.",
+          );
+        });
+      })();
+    </script>
+  </body>
+</html>
