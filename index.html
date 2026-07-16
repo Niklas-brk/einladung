@@ -2388,7 +2388,14 @@
 
         Object.entries(groups).forEach(([key, group]) => setupGroup(key, group));
 
-        $("#btnSkip").addEventListener("click", unlockRest);
+        $("#btnSkip").addEventListener("click", () => {
+          // „Beides kombinieren“ zählt als Antwort: beide Programmpunkte auswählen
+          $$(".opt", groups.programm).forEach((button) =>
+            button.setAttribute("aria-pressed", "true"),
+          );
+          updateProgress();
+          unlockRest();
+        });
 
         /* ─── Ja / Nein: „Nein“ lässt sich nicht erwischen ─────────── */
 
